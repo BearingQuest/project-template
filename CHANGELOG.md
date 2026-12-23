@@ -4,7 +4,17 @@ All notable changes to this project are recorded here, newest first.
 
 ## Unreleased
 
+- Agent rules: `.claude/settings.json` denies reading `~/.qc_post_env` (the new name of
+  `~/.ai_post_env`) in the `Read()` deny and in `sandbox.filesystem.denyRead`, and the settings
+  test requires the new name in both.
+- The Claude review workflow's comment no longer names the Claude Code version the pinned action
+  installs; it says where to look it up.
 - README family header, badges, demo GIF and diagram; tests/test_readme.py checks README images.
+- Claude review pinned to `claude-sonnet-5-5` in `claude_args`; a test requires that exact ID.
+- uv install cooldown: tests and an `AGENTS.md` rule keep `exclude-newer = "7 days"` as the first
+  key under `[tool.uv]`, so `uv lock` ignores releases newer than seven days.
+- `AGENTS.md` gains the baseline rollout rules (pushing without `-u`, pty tests, browser scripts,
+  `allowLocalBinding`) and flags a baseline re-audit when a repo's scope changes; tests pin them.
 - Claude review: `claude_args` adds `--settings '{"sandbox":{"enabled":false}}'` so the review
   runs on a runner without bubblewrap or socat; the tool list is still the inline-comment tool
   alone, and a test requires both.
